@@ -1,0 +1,21 @@
+{
+  "name": "php-version-detector-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 1420",
+    "build": "vite build",
+    "tauri": "tauri",
+    "icons": "tauri icon src-tauri/icons/app-icon.svg",
+    "check": "vite build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "vite": "^7.0.0"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

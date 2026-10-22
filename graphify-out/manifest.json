@@ -1,0 +1,38 @@
+{
+  "vite.config.js": {
+    "mtime": 1792680871.8392036,
+    "hash": "8dd512c0521a3d28b2483680a69d7eb7"
+  },
+  "src/main.js": {
+    "mtime": 1792681500.123744,
+    "hash": "8fc6433bbba8cba49ad82a7df01181ba"
+  },
+  "src-tauri/build.rs": {
+    "mtime": 1792680995.3855948,
+    "hash": "1be34a5c61c2c35365de3dab14298f0b"
+  },
+  "src-tauri/src/lib.rs": {
+    "mtime": 1792681500.123744,
+    "hash": "476d7c6b05e548f6a8c3f9bf199f5f50"
+  },
+  "src-tauri/src/main.rs": {
+    "mtime": 1792680995.3913226,
+    "hash": "85c86ec06e99e48bbcc4645dcc9abafc"
+  },
+  "index.html": {
+    "mtime": 1792680871.8401856,
+    "hash": "a4a415cc2a70573a2e079fd7dd35d12d"
+  },
+  "pnpm-workspace.yaml": {
+    "mtime": 1792681544.2808037,
+    "hash": "b742abf2d03aa9d79c3290767176eb41"
+  },
+  "README.md": {
+    "mtime": 1792681387.3665366,
+    "hash": "1ad582d89b29d835c1f95ae29fbaa27a"
+  },
+  "SECURITY.md": {
+    "mtime": 1792681387.3675146,
+    "hash": "1b3235c3aed34e1d27bac4cf633f7068"
+  }
+}
