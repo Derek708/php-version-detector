@@ -11,25 +11,79 @@
       <header class="app-header">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">P</span>
-          <div><p class="eyebrow">HERRAMIENTA LOCAL</p><h1>PHP Version Detector</h1></div>
+          <div class="brand-copy">
+            <h1>PHP Version Detector</h1>
+            <p>Inspector HTTP local</p>
+          </div>
         </div>
-        <p class="connection-note">Las consultas salen directamente desde este equipo.</p>
+        <p class="connection-note"><span aria-hidden="true"></span> Conexión directa desde este equipo</p>
       </header>
-      <section class="inspection-form" aria-labelledby="inspect-title">
-        <div class="form-copy"><h2 id="inspect-title">Analizar una URL pública</h2><p>Se revisan cabeceras y una muestra limitada del contenido. No se adivinan versiones.</p></div>
+
+      <section class="request-workbench" aria-labelledby="inspect-title">
+        <div class="workbench-heading">
+          <div>
+            <p class="section-label">NUEVA INSPECCIÓN</p>
+            <h2 id="inspect-title">Comprobar una dirección pública</h2>
+          </div>
+          <p>Busca señales reales en la respuesta; no infiere una versión cuando no hay pruebas.</p>
+        </div>
         <form id="inspect-form">
-          <label for="target-url">Dirección web</label>
-          <div class="input-row"><input id="target-url" name="url" type="url" autocomplete="url" spellcheck="false" placeholder="https://ejemplo.com" maxlength="2048" required /><button id="inspect-button" type="submit"><span class="button-label">Analizar</span><span class="button-loader" aria-hidden="true"></span></button></div>
-          <p class="field-note">HTTP/HTTPS · puertos 80 y 443 · destinos privados bloqueados</p>
+          <label class="sr-only" for="target-url">Dirección web</label>
+          <div class="request-line">
+            <span class="request-method" aria-label="Métodos enviados">HEAD + GET</span>
+            <input id="target-url" name="url" type="url" autocomplete="url" spellcheck="false" placeholder="https://ejemplo.com" maxlength="2048" required />
+            <button id="inspect-button" type="submit"><span class="button-label">Inspeccionar</span><span class="button-loader" aria-hidden="true"></span></button>
+          </div>
         </form>
+        <footer class="workbench-footer">
+          <span>HTTP y HTTPS · puertos 80 y 443</span>
+          <span>Destinos privados y red local bloqueados</span>
+          <span>Máximo 5 redirecciones</span>
+        </footer>
       </section>
+
       <section id="notice" class="notice" aria-live="polite" hidden></section>
-      <section id="empty-state" class="empty-state" aria-label="Estado inicial"><div class="empty-number">01</div><div><h2>Una respuesta verificable, no una conjetura.</h2><p>Introduce una web pública para ver su versión de PHP, las pruebas recibidas, los tiempos y cada petición realizada.</p></div></section>
+
+      <section id="empty-state" class="empty-state" aria-label="Estado inicial">
+        <span class="empty-glyph" aria-hidden="true">/</span>
+        <div>
+          <h2>Aún no hay ninguna inspección.</h2>
+          <p>Pega una dirección pública para consultar sus cabeceras, una muestra segura del contenido y el recorrido de cada petición.</p>
+        </div>
+      </section>
+
       <section id="results" hidden aria-live="polite">
-        <article class="verdict-card"><div><p class="eyebrow">VEREDICTO</p><h2 id="verdict-title">Sin versión confirmable</h2><p id="verdict-summary" class="verdict-summary"></p></div><span id="confidence" class="confidence">Sin datos</span></article>
-        <dl class="metrics" aria-label="Resumen de la inspección"><div><dt>URL final</dt><dd id="final-url">—</dd></div><div><dt>Estado HTTP</dt><dd id="http-status">—</dd></div><div><dt>Tiempo completo</dt><dd id="elapsed-time">—</dd></div><div><dt>Conexión</dt><dd>Directa y verificada</dd></div></dl>
-        <div class="result-grid"><article class="panel"><h2>Pruebas</h2><ul id="evidence-list" class="evidence-list"></ul></article><article class="panel"><h2>Velocidad</h2><dl id="timing-list" class="timing-list"></dl></article></div>
-        <article class="panel trace-panel"><div class="panel-heading"><h2>Actividad de red</h2><p>Las redirecciones se validan individualmente antes de continuar.</p></div><div id="request-trace"></div></article>
+        <header class="response-header">
+          <div>
+            <p class="section-label">ÚLTIMA RESPUESTA</p>
+            <div class="response-title-row"><h2 id="verdict-title">Sin versión confirmable</h2><span id="confidence" class="confidence">Sin datos</span></div>
+            <p id="verdict-summary" class="verdict-summary"></p>
+          </div>
+        </header>
+
+        <dl class="metrics" aria-label="Resumen de la inspección">
+          <div><dt>Destino final</dt><dd id="final-url">—</dd></div>
+          <div><dt>Estado</dt><dd id="http-status">—</dd></div>
+          <div><dt>Tiempo</dt><dd id="elapsed-time">—</dd></div>
+          <div><dt>Ruta</dt><dd>Directa</dd></div>
+        </dl>
+
+        <div class="result-section-heading"><span>Detalle de la respuesta</span><p>Datos recibidos durante esta inspección</p></div>
+        <div class="result-grid">
+          <article class="panel evidence-panel">
+            <div class="panel-heading"><h2>Pruebas encontradas</h2><p>Se ordenan por fiabilidad.</p></div>
+            <ul id="evidence-list" class="evidence-list"></ul>
+          </article>
+          <article class="panel timing-panel">
+            <div class="panel-heading"><h2>Tiempos y tamaño</h2><p>Medición de esta ejecución.</p></div>
+            <dl id="timing-list" class="timing-list"></dl>
+          </article>
+        </div>
+
+        <article class="panel trace-panel">
+          <div class="panel-heading"><h2>Registro de solicitudes</h2><p>Las redirecciones se revisan una a una antes de seguirlas.</p></div>
+          <div id="request-trace"></div>
+        </article>
       </section>
     </main>
     <script type="module" src="/src/main.js"></script>

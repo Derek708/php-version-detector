@@ -1,6 +1,27 @@
 {
   "communities": {
     "0": [
+      "index_direct_device_connection",
+      "index_evidence_reliability_ordering",
+      "index_local_http_inspector",
+      "index_request_trace",
+      "readme_authorized_web_review",
+      "readme_desktop_application",
+      "readme_evidence_based_verdict",
+      "readme_head_get_inspection",
+      "readme_local_direct_requests",
+      "readme_no_vulnerability_exploitation",
+      "readme_php_version_detector",
+      "readme_php_version_evidence",
+      "readme_public_php_signals",
+      "readme_rust_security_rules",
+      "readme_security_patch_review",
+      "readme_tauri_2",
+      "readme_tls_verification",
+      "security_dependency_maintenance",
+      "security_private_reporting"
+    ],
+    "1": [
       "src_main_addtext",
       "src_main_button",
       "src_main_emptystate",
@@ -20,45 +41,38 @@
       "src_main_shownotice",
       "src_main_write"
     ],
-    "1": [
+    "2": [
       "src_lib_blocks_non_public_ipv4_ranges",
       "src_lib_blocks_non_public_ipv6_ranges",
       "src_lib_detection",
       "src_lib_evidence",
       "src_lib_flow",
       "src_lib_inspection",
-      "src_lib_is_public_ip",
-      "src_lib_is_public_v4",
-      "src_lib_is_public_v6",
       "src_lib_refuses_to_read_binary_responses",
       "src_lib_target",
       "src_lib_transaction",
       "src_tauri_src_lib_rs"
     ],
-    "2": [
-      "index_local_safe_inspector",
-      "readme_authorized_internal_auditing",
-      "readme_desktop_application",
-      "readme_evidence_based_verdict",
-      "readme_local_direct_requests",
-      "readme_non_vulnerability_scanner",
-      "readme_php_version_detector",
-      "readme_public_url_inspection",
-      "readme_rust_network_core",
-      "readme_tauri_2",
-      "readme_tls_verification",
-      "security_dependency_maintenance"
-    ],
     "3": [
+      "index_individual_redirect_review",
+      "readme_private_network_blocking",
+      "readme_redirect_validation",
+      "readme_response_limits",
+      "readme_ssrf_risk_reduction",
+      "readme_web_port_policy",
+      "security_intentional_private_network_block",
+      "security_resource_consumption_reduction"
+    ],
+    "4": [
       "src_lib_failed_transaction",
-      "src_lib_follow",
-      "src_lib_is_redirect",
+      "src_lib_format_headers",
+      "src_lib_is_textual_content",
       "src_lib_millis",
       "src_lib_network_error",
       "src_lib_request",
-      "src_lib_validate_and_resolve"
+      "src_lib_transaction_from_response"
     ],
-    "4": [
+    "5": [
       "src_lib_apperror",
       "src_lib_apperror_new",
       "src_lib_detect_version",
@@ -66,18 +80,13 @@
       "src_lib_lower_headers",
       "src_lib_trusts_direct_php_header_only"
     ],
-    "5": [
-      "index_individual_redirect_validation",
-      "readme_public_ip_validation",
-      "readme_redirect_revalidation",
-      "readme_response_limits",
-      "readme_ssrf_protection",
-      "security_private_network_blocking"
-    ],
     "6": [
-      "src_lib_format_headers",
-      "src_lib_is_textual_content",
-      "src_lib_transaction_from_response"
+      "src_lib_follow",
+      "src_lib_is_public_ip",
+      "src_lib_is_public_v4",
+      "src_lib_is_public_v6",
+      "src_lib_is_redirect",
+      "src_lib_validate_and_resolve"
     ],
     "7": [
       "src_lib_run",
@@ -85,34 +94,37 @@
       "src_tauri_src_main_rs"
     ],
     "8": [
+      "readme_github_release_workflow",
+      "readme_release_distribution",
+      "security_release_integrity"
+    ],
+    "9": [
       "src_tauri_build_main",
       "src_tauri_build_rs"
     ],
-    "9": [
-      "vite_config_js"
-    ],
     "10": [
-      "security_private_security_reporting"
-    ],
-    "11": [
-      "pnpm_esbuild_allowlist"
+      "vite_config_js"
     ]
   },
   "cohesion": {
-    "0": 0.19,
-    "1": 0.18,
+    "0": 0.11,
+    "1": 0.19,
     "2": 0.2,
-    "3": 0.33,
-    "4": 0.53,
-    "5": 0.33,
-    "6": 0.67,
+    "3": 0.25,
+    "4": 0.33,
+    "5": 0.53,
+    "6": 0.33,
     "7": 0.67,
-    "8": 1.0,
+    "8": 0.67,
     "9": 1.0,
-    "10": 1.0,
-    "11": 1.0
+    "10": 1.0
   },
   "gods": [
+    {
+      "id": "readme_php_version_detector",
+      "label": "PHP Version Detector",
+      "degree": 12
+    },
     {
       "id": "src_main_renderresult",
       "label": "renderResult()",
@@ -157,16 +169,22 @@
       "id": "src_lib_detect_version",
       "label": "detect_version()",
       "degree": 5
-    },
-    {
-      "id": "src_lib_millis",
-      "label": "millis()",
-      "degree": 5
     }
   ],
   "surprises": [
     {
-      "source": "Local Safe PHP Signal Inspector",
+      "source": "Private Security Reporting",
+      "target": "PHP Version Detector",
+      "source_files": [
+        "SECURITY.md",
+        "README.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "conceptually_related_to",
+      "why": "connects across different repos/directories; peripheral node `Private Security Reporting` unexpectedly reaches hub `PHP Version Detector`"
+    },
+    {
+      "source": "Local HTTP Inspector",
       "target": "PHP Version Detector",
       "source_files": [
         "index.html",
@@ -174,33 +192,22 @@
       ],
       "confidence": "EXTRACTED",
       "relation": "references",
-      "why": "connects across different repos/directories; peripheral node `Local Safe PHP Signal Inspector` unexpectedly reaches hub `PHP Version Detector`"
+      "why": "connects across different repos/directories; peripheral node `Local HTTP Inspector` unexpectedly reaches hub `PHP Version Detector`"
     },
     {
-      "source": "Private Network Blocking",
-      "target": "SSRF Protection",
+      "source": "Evidence Reliability Ordering",
+      "target": "Evidence-Based Version Verdict",
       "source_files": [
-        "SECURITY.md",
+        "index.html",
         "README.md"
       ],
       "confidence": "EXTRACTED",
-      "relation": "rationale_for",
-      "why": "connects across different repos/directories; peripheral node `Private Network Blocking` unexpectedly reaches hub `SSRF Protection`"
-    },
-    {
-      "source": "Security Dependency Maintenance",
-      "target": "Tauri 2",
-      "source_files": [
-        "SECURITY.md",
-        "README.md"
-      ],
-      "confidence": "EXTRACTED",
-      "relation": "references",
+      "relation": "conceptually_related_to",
       "why": "connects across different repos/directories"
     },
     {
-      "source": "Local Safe PHP Signal Inspector",
-      "target": "Local Direct Requests",
+      "source": "Direct Connection from This Device",
+      "target": "Local Direct URL Requests",
       "source_files": [
         "index.html",
         "README.md"
@@ -210,32 +217,37 @@
       "why": "connects across different repos/directories"
     },
     {
-      "source": "Individual Redirect Validation",
-      "target": "Per-Redirect Revalidation",
+      "source": "Request Trace",
+      "target": "HEAD and Limited GET Inspection",
       "source_files": [
         "index.html",
         "README.md"
       ],
       "confidence": "EXTRACTED",
-      "relation": "references",
+      "relation": "conceptually_related_to",
       "why": "connects across different repos/directories"
     }
   ],
   "questions": [
     {
       "type": "bridge_node",
-      "question": "Why does `Public URL Inspection` connect `Comunidad 2` to `Comunidad 5`?",
-      "why": "High betweenness centrality (0.029) - this node is a cross-community bridge."
+      "question": "Why does `PHP Version Detector` connect `Prop\u00f3sito de la aplicaci\u00f3n` to `Seguridad de solicitudes`?",
+      "why": "High betweenness centrality (0.085) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
-      "question": "Why does `SSRF Protection` connect `Comunidad 5` to `Comunidad 2`?",
-      "why": "High betweenness centrality (0.027) - this node is a cross-community bridge."
+      "question": "Why does `SSRF Risk Reduction` connect `Seguridad de solicitudes` to `Prop\u00f3sito de la aplicaci\u00f3n`?",
+      "why": "High betweenness centrality (0.045) - this node is a cross-community bridge."
     },
     {
       "type": "isolated_nodes",
       "question": "What connects `form`, `input`, `button` to the rest of the system?",
-      "why": "21 weakly-connected nodes found - possible documentation gaps or missing edges."
+      "why": "29 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Prop\u00f3sito de la aplicaci\u00f3n` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.11 - nodes in this community are weakly interconnected."
     }
   ]
 }
